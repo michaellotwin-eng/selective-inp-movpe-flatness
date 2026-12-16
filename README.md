@@ -58,3 +58,5 @@ The [source CSV](profiles.csv) contains 91 green crosses and 95 blue stars from 
 PDF x = 442.523 pt maps to 0 µm. The −150 and +150 µm ticks span 180.490 pt. R = 0 and 4 correspond to PDF y = 265.314 and 437.651 pt. Marker half-spans of about 0.735 pt imply conservative visual reading scales of ±1.25 µm and ±0.02 R (±14 nm). Vector extraction avoids pixel selection but does not establish instrument accuracy. Printed digits preserve traceability. Median absolute deviations describe local variation, including slope, and neighboring dots are not independent replicates.
 
 The [MIT license](LICENSE) covers original project code and documentation. The paper and source observations retain their original rights.
+
+<!-- Summary of selective InP growth and mask-window flatness. -->
