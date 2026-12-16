@@ -6,7 +6,7 @@
 
 ![Optical data, band medians and diffusion predictions for calibration and held-out stripe widths. The right side of the held-out profile rises above the prediction.](results/overlay.png)
 
-## One geometry held out
+## Validation at a second mask width
 
 N. Dupuis et al., [Demonstration of planar thick InP layers by selective MOVPE](https://doi.org/10.1016/j.jcrysgro.2008.07.095), *Journal of Crystal Growth* **310** (2008), 4795–4798. Only Fig. 2b on p. 4796 supplies observations. The two 900 µm long SiO₂ stripes enclose a 40 µm exposed window. Each stripe is 80 µm wide in calibration and 120 µm in validation. Both traces are GC2 at 590 °C and 50 mbar. No rate from a different figure is assigned to these traces.
 
@@ -26,7 +26,7 @@ The working tolerance is 0.05 R (35 nm) each for mean error, RMSE, pooled rise e
 
 **Optical limit.** Dupuis et al. report about 1.5 µm lateral resolution and distinguish the narrower overgrowth seen by a surface profiler (p. 4797). The outer 2 µm on each side remain visible in the overlay but are excluded from the primary score. An exploratory ten-band estimate over the full 40 µm gives mean R = 1.956 versus 1.930 simulated for the held-out case. The true peak at the dielectric is unresolved. No edge data from a different growth rate are spliced in.
 
-## Model and checks
+## Model and sensitivity analysis
 
 The notebook solves the 2D steady Laplace equation in the gas using cosine modes in the lateral coordinate and an analytical vertical solution. At the wafer plane, the mask admits no flux. Exposed crystal inside and outside the stripes consumes precursor with D ∂C/∂z = kₛ C for upward z. The top concentration is one. Reflection at the window center and at a distant side wall approximates a symmetric isolated pattern. Flux is divided by the analytical unmasked flux at the same domain height. This is a static, flat boundary with no advection, surface migration, facet evolution or optical convolution.
 
@@ -35,7 +35,7 @@ The notebook solves the 2D steady Laplace equation in the gas using cosine modes
 - **Far field.** At fixed kinetics, H = 250 and 1000 µm give held-out means of 1.79 and 1.97. Refitting on the 80 µm trace alone gives 1.88 and 1.93 with lengths of 68.9 and 89.6 µm. The top boundary affects the apparent kinetic length. Very distant boundaries are numerical stress tests given the finite stripe length. A symmetric boundary cannot produce unequal sides. See [domain.csv](results/domain.csv).
 - **Registration.** Adding +1.5 µm to the plotted coordinates of both traces and repeating calibration makes the pooled rise 89 nm versus 66 nm predicted and passes the screen. This is an intentionally large perturbation at the optical resolution scale. Resolution is not an estimate of registration error. The primary result retains the published origin. Using within-band means instead of medians reduces the observed 120 µm rise by 14 nm. See [registration.csv](results/registration.csv).
 
-## Next measurement
+## Proposed measurement
 
 Repeat the 120 µm geometry at identical settings. Acquire a high-resolution transverse profile registered to both physical mask edges, from unperturbed field through both stripes and the central opening to unperturbed field. Record a pre-growth step reference, correct for the oxide height, and reverse the scan to check tracking. Compare against the frozen calculation before any refit.
 
